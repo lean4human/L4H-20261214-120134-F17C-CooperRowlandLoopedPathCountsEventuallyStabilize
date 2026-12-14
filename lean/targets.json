@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-120134-F17C-CooperRowlandLoopedPathCountsEventuallyStabilize",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "0b70f5d36aa6980b9026ba9742afb6176b5e850f523530e7e36467f44f54c777",
+      "source": {
+        "revision": "089da0e4fd1f4e97afcb2933ecc01114fb3457ec",
+        "path": "README.md",
+        "sha256": "e7fb278c543314578df361e280707f7a8ce1234d3da745f9518b633dc309739c",
+        "authors": [
+          "Bobbe Cooper",
+          "Eric Rowland"
+        ],
+        "locator": "Section 5, Enumeration, printed and PDF page 21, unnumbered conjecture on looped paths.",
+        "prior_credit": "Cooper and Rowland define the graphs of minima and classify the non-root graph types in Theorem 2.1. Page 14 supplies a family for the smallest odd offset. Appendix C tabulates finite counts."
+      },
+      "reading": {
+        "en": {
+          "statement": "For odd integers $k\\ge 1$ and $n\\ge k+2$, let $M(n,k)$ count the automorphic conjugacy classes in the free group $F_2=\\langle a,b\\rangle$ of minimal word length $n$ whose graph $\\Gamma(W)$ is of type $\\mathrm{(P2)}$ and has exactly $\\frac{n-k}{2}$ vertices.\n\nProve or disprove that for every odd $k\\ge 1$ there are $N,C\\in\\mathbb{N}$ such that $M(n,k)=C$ for every odd $n\\ge\\max\\{N,k+2\\}$.",
+          "title": "Cooper–Rowland conjecture on eventual counts of looped-path classes",
+          "value": "Formalizing the conjecture fixes both the quotient used for graph vertices and the multiplicity of Whitehead edges. It asks for a uniform eventual count at every fixed odd offset."
+        },
+        "zh": {
+          "statement": "对奇整数 $k\\ge 1$ 和满足 $n\\ge k+2$ 的奇整数 $n$，设 $M(n,k)$ 为自由群 $F_2=\\langle a,b\\rangle$ 中极小词长为 $n$、图 $\\Gamma(W)$ 属于 $\\mathrm{(P2)}$ 型且恰有 $\\frac{n-k}{2}$ 个顶点的自同构共轭类的数目。\n\n证明或否证如下猜想。对每个奇数 $k\\ge 1$，存在 $N,C\\in\\mathbb{N}$，使得对每个满足 $n\\ge\\max\\{N,k+2\\}$ 的奇数 $n$ 都有 $M(n,k)=C$。",
+          "title": "Cooper–Rowland 关于带环路径类计数最终恒定的猜想",
+          "value": "形式化明确规定图的顶点商与 Whitehead 边的重数，并精确表达每个固定奇数差值所对应的计数最终恒定。"
+        }
+      }
+    }
+  }
 }
