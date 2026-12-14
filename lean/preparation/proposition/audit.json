@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空列表的乘积为单位元，负字母求对应生成元的逆元。",
+      "clause": "free-group",
+      "conclusion": "按字母顺序求积得到给定群元素。",
+      "definitions": "两个基生成元按零和一编号，布尔值记录每个字母的正负号。",
+      "dependencies": "使用 Mathlib 的自由群以及列表乘积。",
+      "hypotheses": "基固定为两个自由生成元，符号按取逆解释。",
+      "nonvacuity": "每个群元素都有带符号的词表示。",
+      "quantifiers": "整道题固定同一个秩二自由群，各字按同一组基求值。",
+      "scope_and_credit": "论文第 1 至 2 页给出自由群和字母约定。README.md 第 5 至 5 行与 Target.lean 第 3 至 9 行逐字匹配。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单位自同构纳入原元素，逆映射与复合保证同一轨道的集合与代表无关。",
+      "clause": "automorphism-orbit",
+      "conclusion": "集合正是该元素的自同构共轭类。",
+      "definitions": "从群到自身的乘法等价表达全自同构群作用。",
+      "dependencies": "目标第 3 行给出群，最终计数以轨道集合为对象。",
+      "hypotheses": "作用以固定自由群的群结构为准。",
+      "nonvacuity": "每个元素的轨道至少含该元素。",
+      "quantifiers": "相对给定元素，集合包含存在一个群自同构将其送到的所有元素。",
+      "scope_and_credit": "论文第 1 页给出 automorphic conjugates 的定义。README.md 第 15 至 15 行与 Target.lean 第 11 至 12 行逐字匹配。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可约化列表能缩短，非循环约化的词经共轭也能缩短。极小代表因此自动满足论文的循环约化约定。",
+      "clause": "minimal-length",
+      "conclusion": "达到比较下界的列表求值元素在该轨道中具有最小约化词长。",
+      "definitions": "一个元素的约化词长等于其所有列表表示长度的最小值。",
+      "dependencies": "目标第 8 至 12 行给出求值和全自同构轨道。",
+      "hypotheses": "比较对象必须属于给定词的轨道。",
+      "nonvacuity": "词长是自然数，任一轨道的可表示长度集合非空并有最小值。",
+      "quantifiers": "对求值落在同一全自同构轨道的每个带符号字进行长度比较。",
+      "scope_and_credit": "论文第 1 至 2 页的约化词与极小性定义。README.md 第 15 至 15 行与 Target.lean 第 14 至 17 行逐字匹配。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "符号选择作用在原基生成元上，正负字母随所选翻转相应取逆。",
+      "clause": "vertex-equivalence",
+      "conclusion": "一个带符号基置换后接一次共轭，恰好表达论文子群作用下的等价。",
+      "definitions": "带符号基置换群有八个元素，内自同构群在全自同构群中正规。",
+      "dependencies": "正规性把任意交替复合整理成一次带符号基置换后接一次共轭。",
+      "hypotheses": "作为图顶点使用时，代表是给定轨道中的极小词。",
+      "nonvacuity": "恒等置换、不翻转和单位共轭元给出自反性。",
+      "quantifiers": "对候选终点元素，存在一个基置换、每个基生成元的符号选择以及一个共轭元。",
+      "scope_and_credit": "论文第 5 页第二节定义顶点等价关系。README.md 第 17 至 17 行与 Target.lean 第 19 至 23 行逐字匹配。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单顶点时唯一性条件成立，覆盖条件仍要求所有极小词属于这一个顶点类。",
+      "clause": "vertex-representatives",
+      "conclusion": "代表族两两属于不同顶点并覆盖所有顶点，故顶点数恰是索引数。",
+      "definitions": "索引通过代表词对应极小词的顶点等价类。",
+      "dependencies": "目标第 20 至 23 行给出顶点等价，第 51 至 54 行保证轨道和极小词长。",
+      "hypotheses": "外层类定义保证指定词长是轨道的极小长度，代表条件指定正顶点数。",
+      "nonvacuity": "轨道极小词的外层存在性保证图至少有一个顶点。",
+      "quantifiers": "存在一个有限索引的代表族。所有索引的代表属同一轨道，任意两代表受唯一性条件约束，所有指定长度的轨道内词受覆盖条件约束。",
+      "scope_and_credit": "论文第 5 页定义顶点，第 6 页解释如何由代表重建图。README.md 第 17 至 17 行与 Target.lean 第 39 至 44 行逐字匹配。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "每次移动保留一个生成元，对该生成元的正负字母均按原样求值。",
+      "clause": "principal-moves",
+      "conclusion": "求积得到对应主移动的群元素像。",
+      "definitions": "固定另一基生成元，把被改变的基生成元右乘另一生成元或其逆。",
+      "dependencies": "论文第 2 页定义 Type II 自同构，第 3 页式 1.1 说明模内自同构的四种主移动。",
+      "hypotheses": "用正生成元上的像确定替换，负字母取该像的逆。",
+      "nonvacuity": "两种生成元与两种符号都在参数类型中实际出现。",
+      "quantifiers": "两种被改变的基生成元分别搭配两种乘子符号，共有四种移动。",
+      "scope_and_credit": "Cooper 和 Rowland 给出用于定义图边的主移动。README.md 第 17 至 17 行与 Target.lean 第 25 至 33 行逐字匹配。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同索引对计自环。没有主移动的像落入指定终点时计零。",
+      "clause": "directed-edge-multiplicity",
+      "conclusion": "有限子类型的基数给出带方向的边重数，多个移动到同一终点时分别计入。",
+      "definitions": "合格移动的像须与终点代表属于同一个顶点等价类。",
+      "dependencies": "依赖目标的主移动和顶点等价定义。代表独立性由论文第 5 至 6 页论证，Lean 通过存在一组代表和逐对计边表达图型。",
+      "hypotheses": "起点和终点的代表均为极小词。移动后进入终点等价类的元素同样属于该极小词图。",
+      "nonvacuity": "有限移动类型的每个合格成员各贡献一条边。",
+      "quantifiers": "每一对有序起点和终点，分别对四种主移动中的合格移动计数。",
+      "scope_and_credit": "边的定义和代表独立性归功于 Cooper 和 Rowland。README.md 第 17 至 17 行与 Target.lean 第 45 至 48 行逐字匹配。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单顶点时只剩一条自环。其余非相邻点对以及其他顶点的自环重数为零。",
+      "clause": "looped-path-shape",
+      "conclusion": "全部有序对与规定重数相等，刻画了带环路径及其有向边。",
+      "definitions": "相邻索引的两个方向各有一条边。最后一个顶点恰有一条自环。",
+      "dependencies": "目标第 45 至 48 行把该规则与主移动所数的边逐对比对。",
+      "hypotheses": "外层图型要求顶点数为正，允许把有环端点排列到最后。",
+      "nonvacuity": "单顶点情况满足这个邻接重数定义，论文第 7 页明确列出该图。",
+      "quantifiers": "对每一对有序索引应用同一条重数规则。",
+      "scope_and_credit": "论文定理 2.1 第 7 页的带环路径分类归功于 Cooper 和 Rowland。README.md 第 19 至 19 行与 Target.lean 第 35 至 37 行逐字匹配。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "词长为奇数时根类被排除，因为根词极小且词长可被四整除。",
+      "clause": "classes-counted",
+      "conclusion": "被计数的对象正是指定极小词长和指定顶点数的带环路径类。",
+      "definitions": "轨道集合按集合相等去重。图型和顶点数同时由带环路径谓词指定。",
+      "dependencies": "目标第 14 至 17 行保证极小性，第 39 至 48 行保证图型，定理 1.6 和 1.7 说明为何原文的非根背景条件无需另设。",
+      "hypotheses": "先确定轨道极小词长，再构造同一长度的顶点。词长为奇数和顶点数代入在最终命题中给出。",
+      "nonvacuity": "论文第 14 页的例族在充分大奇数词长给出最小奇数差值的一类。",
+      "quantifiers": "每个计数对象是一个群元素集合。存在极小词见证该集合是相应的全自同构轨道。",
+      "scope_and_credit": "原文第五节第 21 页的计数对象由 Cooper 和 Rowland 提出。README.md 第 5 至 5 行与 Target.lean 第 50 至 54 行逐字匹配。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在词长等于差值加二时恰要求一个顶点。提高最终阈值保持猜想等价。计数为零时对应空轨道子类型。",
+      "clause": "eventual-constancy",
+      "conclusion": "固定差值的计数沿所有足够大的奇数词长恒定，阈值和计数都可随差值改变。",
+      "definitions": "轨道子类型与指定大小的标准有限集合之间存在等价，表达有限且恰有指定个数。",
+      "dependencies": "目标第 51 至 54 行给出计数对象。奇偶性和下界保证自然数运算给出论文规定的精确顶点数。",
+      "hypotheses": "奇数差值至少为一，奇数词长至少达到阈值和差值加二中的较大者。",
+      "nonvacuity": "每个差值和任意阈值之上都有奇数词长，故全称要求始终覆盖无穷多个长度。",
+      "quantifiers": "对每个正奇数差值先选自然数阈值和计数，再对每个达到下界的奇数词长要求该计数。",
+      "scope_and_credit": "对应论文第五节第 21 页的无编号猜想。第 22 页交代该版的开放状态。第 14 页的构造和第 27 页的有限表分别支持一个下界与有限算例。README.md 第 7 至 7 行与 Target.lean 第 56 至 59 行逐字匹配。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4da71c48ea91894ed57423d3cd43d415c269f2027f9ade15d0eb21a7ef2486ba",
+  "repository": "lean4human/L4H-20261214-120134-F17C-CooperRowlandLoopedPathCountsEventuallyStabilize",
+  "reviewer_operation": "site-review-YcOf3yJSk1bl628JVmaCWVghljpHbMTlWd_v6VRBIAI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结 README 第 1 至 19 行的标题、题面、假设和出处与登记业务字段逐字一致。登记稿与发布前审过的业务稿保留相同的中英文题面、假设、目标登记和六条引文，登记端给翻译补入学科标签。冻结 Target、业务稿和登记稿中的 Lean 字符串，以及发布前审过的 Target 字节相同，其 SHA-256 等于 review-context.json 的 targetDigest。review-context.json 与 review-envelope.json 的正文相同，登记永久题号、版本及仓库冻结链接相符。PDF 封面确认两位作者和 2014 年 4 月 22 日的第二版。DOI 在 README、登记稿及发布前稿中一致。第 21 页精确定位在权重四的简单路径猜想之后、偶长度的双边路径猜想之前，原句与随稿引句逐字相符。第 22 页的开放说明归于所引版本。第 5 至 6 页和第 7 页分别支持顶点及有向边定义和带环路径分类。第 14 页例族对最小奇数差值提供一个最终下界，第 27 页附录左表给出截至词长二十的有限数据。登记的原始猜想、开放日期和普通参考文献角色与这些材料一致，猜想、图定义、分类、例族和有限枚举均归功于 Bobbe Cooper 和 Eric Rowland。本次审读确认闭合命题与原猜想的静态对应。材料中可定位的数学结果为图分类、例族及有限数据。",
+  "source_digest": "e7fb278c543314578df361e280707f7a8ce1234d3da745f9518b633dc309739c",
+  "target_id": "proposition"
+}
